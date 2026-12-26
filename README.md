@@ -2,6 +2,9 @@
 
 Addis Ababa University — Introduction to Robotics and Intelligent Systems (Lecture 4, 2026)
 
+- **Screen recording (`1 min 45 s`, 1080p H.264):** https://drive.google.com/file/d/160P5D3_FFMYodtSlpRCstl-C9EHH6fca/view?usp=sharing
+- **Final report PDF:** `report/Comb17_Odometry_Report.pdf`
+
 ## Papers
 - **Paper 7 — cuVSLAM (NVIDIA GPU):** A. Korovko, D. Slepichev, A. Efitorov, *et al.*, "cuVSLAM: CUDA accelerated visual odometry and mapping," *arXiv:2506.04359*, 2025.
   - Paper: https://arxiv.org/abs/2506.04359

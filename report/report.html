@@ -198,7 +198,7 @@
   <h1 class="title">Visual and Visual-Inertial Odometry:<br>Comparison of cuVSLAM and VINS-Fusion with ROS 2 Replication</h1>
   <div class="meta"><strong>Student:</strong> Misganaw Habtamu &nbsp;|&nbsp; <strong>ID:</strong> UGR/1707/16 &nbsp;|&nbsp; <strong>Date:</strong> December 26, 2026</div>
   <div class="combo-note"><strong>Combination 17</strong> (Camera group) &mdash; Paper 7: cuVSLAM [1] &amp; Paper 9: VINS-Fusion [2] &nbsp;|&nbsp; Bonus: Part 6 (Appendix B)</div>
-  <div class="combo-note"><strong>Git repository:</strong> <a href="https://github.com/Harlov19/odometry-comb17-vins-fusion" style="color:#1f3a60;text-decoration:none">https://github.com/Harlov19/odometry-comb17-vins-fusion</a> &nbsp;|&nbsp; <strong>Screen recording:</strong> <code>comb17_vins_fusion_rviz.mp4</code></div>
+  <div class="combo-note"><strong>Git repository:</strong> <a href="https://github.com/Harlov19/odometry-comb17-vins-fusion" style="color:#1f3a60;text-decoration:none">https://github.com/Harlov19/odometry-comb17-vins-fusion</a> &nbsp;|&nbsp; <strong>Screen recording:</strong> <a href="https://drive.google.com/file/d/160P5D3_FFMYodtSlpRCstl-C9EHH6fca/view?usp=sharing" style="color:#1f3a60;text-decoration:none">comb17_vins_fusion_rviz.mp4 (Google Drive)</a></div>
 </div>
 
 <div class="abstract">
@@ -300,7 +300,7 @@
 
 <div class="fig-single">
   <img src="../plots/rviz_stereo_imu.png" alt="Live RViz2 and Terminal Demo of VINS-Fusion" style="max-width:86%">
-  <div class="caption">Figure 1: Side-by-side live demo (captured strictly from the terminal and RViz2 windows, with no overlap or desktop chrome) showing the launch, <code>record_tum.py</code>, and playback commands (left) alongside RViz2 with live stereo KLT feature tracking (<code>/image_track</code>), estimated 3D trajectory (<code>/path</code>), and map points (right). The 1 min 45 s 1080p H.264 recording (<code>comb17_vins_fusion_rviz.mp4</code>) ends just as the <code>evo_ape</code> command appears, without displaying its output. Quantitative results below come from the saved Part 3 run in <code>results/vins_stereo_imu.tum</code>.</div>
+  <div class="caption">Figure 1: Side-by-side live demo (captured strictly from the terminal and RViz2 windows, with no overlap or desktop chrome) showing the launch, <code>record_tum.py</code>, and playback commands (left) alongside RViz2 with live stereo KLT feature tracking (<code>/image_track</code>), estimated 3D trajectory (<code>/path</code>), and map points (right). The 1 min 45 s 1080p H.264 recording (<a href="https://drive.google.com/file/d/160P5D3_FFMYodtSlpRCstl-C9EHH6fca/view?usp=sharing" style="color:#1f3a60;text-decoration:none"><code>comb17_vins_fusion_rviz.mp4</code></a>) ends just as the <code>evo_ape</code> command appears, without displaying its output. Quantitative results below come from the saved Part 3 run in <code>results/vins_stereo_imu.tum</code>.</div>
 </div>
 
 <p>Trajectory accuracy was evaluated with <code>evo</code> 1.38.3 using <strong>SE(3) Umeyama alignment</strong> (scale fixed at 1.0, nearest-time association within 0.01 s) against <code>V1_02_medium_gt.tum</code> (16,702 poses, 75.89 m). Relative Pose Error (RPE) uses translational error over consecutive <strong>&Delta; = 1.0 m</strong> segments.</p>
