@@ -66,6 +66,7 @@ MAKEFLAGS="-j4" colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=R
 ### 4. Run Part 3 & Part 6 and evaluate with `evo`
 ```bash
 ./scripts/run_vins.sh stereo_imu 1.0 && ./scripts/eval_evo.sh results/vins_stereo_imu.tum vins_stereo_imu
+./scripts/run_vins.sh stereo_imu 0.5 stereo_imu_05x && ./scripts/eval_evo.sh results/vins_stereo_imu_05x.tum vins_stereo_imu_05x
 ./scripts/run_vins.sh mono_imu   0.5 && ./scripts/eval_evo.sh results/vins_mono_imu.tum   vins_mono_imu
 ./scripts/run_vins.sh stereo     0.5 && ./scripts/eval_evo.sh results/vins_stereo.tum     vins_stereo
 ```

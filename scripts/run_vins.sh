@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Run VINS-Fusion on EuRoC V1_02_medium_ros2 and record /odometry in TUM format.
-# Usage: ./scripts/run_vins.sh <stereo_imu|stereo|mono_imu> [rate]
+# Usage: ./scripts/run_vins.sh <stereo_imu|stereo|mono_imu> [rate] [out_label]
 set -euo pipefail
 
 MODE="${1:-stereo_imu}"
 RATE="${2:-1.0}"
+LABEL="${3:-$MODE}"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BAG_DIR="$HOME/odometry_ws/datasets/euroc_v1_02_medium/V1_02_medium_ros2"
 CFG_DIR="$HOME/odometry_ws/src/vins_fusion_ros2/config/euroc"
-OUT_TUM="$REPO_ROOT/results/vins_${MODE}.tum"
-LOG_FILE="$REPO_ROOT/results/vins_${MODE}.log"
+OUT_TUM="$REPO_ROOT/results/vins_${LABEL}.tum"
+LOG_FILE="$REPO_ROOT/results/vins_${LABEL}.log"
 
 case "$MODE" in
   stereo_imu) CFG="$CFG_DIR/euroc_stereo_imu_config.yaml" ;;
