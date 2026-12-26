@@ -1,0 +1,38 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I20261224 22:09:01.468906 66649 parameters.h:102] USE_IMU: 0
+I20261224 22:09:01.469306 66649 parameters.h:119] result path /home/misganaw/odometry_ws/output//vio.csv
+I20261224 22:09:01.469756 66649 parameters.h:170] STEREO: 1
+I20261224 22:09:01.469866 66649 estimator.cpp:83]  exitrinsic cam[0]: 
+ 0.0148655  -0.999881  0.0041403
+  0.999557  0.0149672  0.0257155
+-0.0257744 0.00375619   0.999661
+-0.0216401  -0.064677 0.00981073
+I20261224 22:09:01.470086 66649 estimator.cpp:83]  exitrinsic cam[1]: 
+ 0.0125553  -0.999755  0.0182238
+  0.999599  0.0130119  0.0251588
+-0.0253898  0.0179006   0.999517
+-0.0198436  0.0453689 0.00786212
+I20261224 22:09:19.214097 66669 estimator.cpp:547] Initialization complete. Switching to NON_LINEAR mode.
+W20261224 22:09:28.885031 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:28.994884 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.067670 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.201514 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.362718 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.423609 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.515863 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.597178 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.694111 66669 marginalization_factor.cpp:146] unstable tracking...
+W20261224 22:09:29.805387 66669 marginalization_factor.cpp:146] unstable tracking...
+[INFO] [1798139531.445922296] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+ [1798139389.551805225] [tum_recorder]: Recorded 300 poses
+[INFO] [1798139399.528673234] [tum_recorder]: Recorded 400 poses
+[INFO] [1798139412.174294211] [tum_recorder]: Recorded 500 poses
+[INFO] [1798139425.175582027] [tum_recorder]: Recorded 600 poses
+[INFO] [1798139439.793372564] [tum_recorder]: Recorded 700 poses
+[INFO] [1798139453.172852961] [tum_recorder]: Recorded 800 poses
+[INFO] [1798139466.128021345] [tum_recorder]: Recorded 900 poses
+[INFO] [1798139478.899283693] [tum_recorder]: Recorded 1000 poses
+[INFO] [1798139493.034424758] [tum_recorder]: Recorded 1100 poses
+[INFO] [1798139505.209798333] [tum_recorder]: Recorded 1200 poses
+[INFO] [1798139518.207484582] [tum_recorder]: Recorded 1300 poses
+[INFO] [1798139527.987965748] [tum_recorder]: Recorded 1400 poses
