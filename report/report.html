@@ -298,8 +298,8 @@
 <h2>5. Results (Part 3: VINS-Fusion Stereo + IMU)</h2>
 
 <div class="fig-single">
-  <img src="../plots/rviz_stereo_imu.png" alt="Live RViz2 Visualization of VINS-Fusion" style="max-width:74%">
-  <div class="caption">Figure 1: Live RViz2 visualization (<code>configs/vins_rviz_config.rviz</code>, Fixed Frame: <code>world</code>) during <code>V1_02_medium_ros2</code> playback showing the estimated green 3D trajectory (<code>/path</code>) and sliding-window map points (<code>/margin_cloud</code>, <code>/keyframe_point</code>). Full 1:41.8 s 720p H.264 recording submitted as <code>comb17_vins_fusion_rviz.mp4</code>.</div>
+  <img src="../plots/rviz_stereo_imu.png" alt="Live RViz2 and Terminal Demo of VINS-Fusion" style="max-width:86%">
+  <div class="caption">Figure 1: Side-by-side live demo showing the launch/playback terminal and <code>evo</code> summary (left) alongside RViz2 with live stereo KLT feature tracking (<code>/image_track</code>), estimated 3D trajectory (<code>/path</code>), and sliding-window map points (right). Full 2:01 s 1080p H.264 recording submitted as <code>comb17_vins_fusion_rviz.mp4</code>.</div>
 </div>
 
 <p>Trajectory accuracy was evaluated with <code>evo</code> 1.38.3 using <strong>SE(3) Umeyama alignment</strong> (scale fixed at 1.0, nearest-time association within 0.01 s) against <code>V1_02_medium_gt.tum</code> (16,702 poses, 75.89 m). Relative Pose Error (RPE) uses translational error over consecutive <strong>&Delta; = 1.0 m</strong> segments.</p>
