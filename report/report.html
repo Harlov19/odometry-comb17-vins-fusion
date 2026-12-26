@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Odometry Assignment Report — Combination 17</title>
+<style>
+  @page {
+    size: A4;
+    margin: 18mm 17mm 18mm 17mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Liberation Serif", Georgia, serif;
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Liberation Serif", "Times New Roman", Georgia, serif;
+    font-size: 9.8pt;
+    line-height: 1.38;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+  }
+  .title-block {
+    text-align: center;
+    border-bottom: 1.5px solid #222;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .course {
+    font-size: 9.5pt;
+    letter-spacing: 0.4px;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  h1.title {
+    font-size: 16.5pt;
+    line-height: 1.22;
+    margin: 4px 0 8px 0;
+    font-weight: bold;
+  }
+  .meta {
+    font-size: 9.5pt;
+    color: #222;
+    margin: 2px 0;
+  }
+  .combo-note {
+    font-size: 8.8pt;
+    color: #444;
+    margin-top: 4px;
+  }
+  .abstract {
+    background: #f6f7f9;
+    border-left: 3px solid #2b4c7e;
+    padding: 8px 12px;
+    margin: 10px 0 14px 0;
+    font-size: 9.2pt;
+  }
+  .abstract strong {
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-size: 8.8pt;
+    color: #2b4c7e;
+  }
+  h2 {
+    font-size: 12pt;
+    color: #1f3a60;
+    border-bottom: 0.8px solid #cfd6e0;
+    padding-bottom: 2px;
+    margin: 14px 0 6px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 10.2pt;
+    color: #222;
+    margin: 9px 0 4px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 6px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 3px 0 7px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 2.5px;
+    text-align: justify;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 7px 0 10px 0;
+    font-size: 8.7pt;
+    line-height: 1.3;
+    page-break-inside: avoid;
+  }
+  th, td {
+    border: 0.6px solid #bfc7d1;
+    padding: 4.5px 6px;
+    vertical-align: top;
+    text-align: left;
+  }
+  th {
+    background: #eaf0f6;
+    color: #1a2f4d;
+    font-weight: bold;
+  }
+  td.num, th.num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  td.ctr, th.ctr {
+    text-align: center;
+  }
+  tr:nth-child(even) td {
+    background: #fafbfc;
+  }
+  code {
+    font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+    font-size: 8.3pt;
+    background: #f2f4f7;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+  }
+  .fig-grid {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 7px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .fig-box {
+    flex: 1;
+    text-align: center;
+  }
+  .fig-box img {
+    max-width: 100%;
+    height: auto;
+    border: 0.5px solid #d5dbe3;
+    border-radius: 2px;
+  }
+  .fig-single {
+    text-align: center;
+    margin: 8px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .keep-together {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .fig-single img {
+    max-width: 58%;
+    height: auto;
+    border: 0.5px solid #d5dbe3;
+    border-radius: 2px;
+  }
+  .caption {
+    font-size: 8.2pt;
+    color: #444;
+    margin-top: 3px;
+    text-align: center;
+  }
+  .callout {
+    border: 0.8px dashed #8a9ab0;
+    background: #f8f9fb;
+    padding: 6px 10px;
+    margin: 6px 0 9px 0;
+    font-size: 8.8pt;
+    color: #333;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .refs p {
+    font-size: 8.9pt;
+    padding-left: 20px;
+    text-indent: -20px;
+    margin-bottom: 4px;
+  }
+  .small {
+    font-size: 8.5pt;
+    color: #444;
+  }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<div class="title-block">
+  <div class="course">Addis Ababa University &middot; Introduction to Robotics and Intelligent Systems &middot; Lecture 4</div>
+  <h1 class="title">Visual and Visual-Inertial Odometry:<br>Comparison of cuVSLAM and VINS-Fusion with ROS 2 Replication</h1>
+  <div class="meta"><strong>Student:</strong> Misganaw Habtamu &nbsp;|&nbsp; <strong>ID:</strong> UGR/1707/16 &nbsp;|&nbsp; <strong>Date:</strong> December 26, 2026</div>
+  <div class="combo-note"><strong>Combination 17</strong> (Camera group) &mdash; Paper 7: cuVSLAM [1] &amp; Paper 9: VINS-Fusion [2] &nbsp;|&nbsp; Bonus: Part 6 (Appendix B)</div>
+  <div class="combo-note"><strong>Git repository:</strong> <a href="https://github.com/Harlov19/odometry-comb17-vins-fusion" style="color:#1f3a60;text-decoration:none">https://github.com/Harlov19/odometry-comb17-vins-fusion</a> &nbsp;|&nbsp; <strong>Screen recording:</strong> <code>comb17_vins_fusion_rviz.mp4</code> (submitted link)</div>
+</div>
+
+<div class="abstract">
+  <strong>Abstract &mdash;</strong>
+  This report reviews and compares two visual-inertial odometry frameworks from Combination 17: NVIDIA's CUDA-accelerated <em>cuVSLAM</em> and HKUST's optimization-based multi-sensor estimator <em>VINS-Fusion</em>. Because our test laptop has no NVIDIA GPU, VINS-Fusion is replicated in ROS 2 Jazzy (Ubuntu 24.04, Intel Core i5-8365U CPU) after porting its deprecated Ceres 2.1 local parameterizations to Ceres 2.2 manifolds and updating <code>cv_bridge</code> headers. Evaluation uses the shared EuRoC MAV benchmark sequence <code>V1_02_medium</code> (75.89 m ground-truth path). In stereo-inertial mode, our replication achieves an SE(3)-aligned ATE RMSE of <strong>0.1102 m</strong> and a 1 m RPE RMSE of <strong>0.0600 m</strong>, matching the paper's published 0.10 m RMSE within 1 cm. In an additional multi-sensor ablation (Appendix B), adding the 200 Hz IMU cuts stereo ATE RMSE by 3.3&times; (0.3655 m to 0.1102 m) and reduces maximum 1 m slip error by 5.6&times;.
+</div>
+
+<h2>1. Introduction</h2>
+<p>Accurate, real-time 6-DoF ego-motion estimation—<em>odometry</em>—is a prerequisite for autonomous navigation, mapping, and control in mobile robotics. Unlike localization against a pre-built map or global satellite receivers, odometry estimates incremental motion solely from onboard sensors such as cameras, lidar scanners, and inertial measurement units (IMUs), trading global absolute accuracy for low-latency operation in GPS-denied environments.</p>
+<p>This assignment compares two influential camera-group systems assigned under <strong>Combination 17</strong>: <strong>cuVSLAM</strong> [1], a modern GPU-accelerated visual SLAM library supporting arbitrary single- to multi-stereo rigs, and <strong>VINS-Fusion</strong> [2], a widely used CPU-based, optimization-driven estimator supporting interchangeable visual and inertial sensor suites. Both papers report accuracy on the public <strong>EuRoC MAV</strong> dataset [3]. Because cuVSLAM requires an NVIDIA CUDA GPU unavailable on our hardware, we replicate VINS-Fusion (stereo + IMU) on ROS 2 Jazzy using EuRoC <code>V1_02_medium</code>, evaluate ATE and RPE with <code>evo</code>, and compare both methods side by side. An additional ablation comparing all three VINS-Fusion sensor modes on the same sequence is included in Appendix B.</p>
+
+<h2>2. Background</h2>
+
+<h3>2.1 Visual Odometry</h3>
+<p>Visual odometry (VO) estimates the incremental 6-DoF motion of a moving platform by analyzing consecutive images from one or more cameras. A typical pipeline starts with sensor acquisition and image preprocessing (undistortion and grayscale conversion). Next, the front-end either detects and tracks salient visual features (such as Shi-Tomasi or FAST corners tracked across frames via pyramidal Lucas-Kanade optical flow) or minimizes photometric intensity error directly over image patches. From these 2D correspondences—combined with known camera intrinsics and, for stereo or RGB-D rigs, depth or baseline geometry—the system estimates relative camera pose using epipolar geometry (for monocular pairs), PnP against triangulated 3D landmarks, or stereo triangulation. Finally, a back-end refines a sliding window of recent poses and 3D landmarks via nonlinear bundle adjustment and marginalization to produce a smooth local trajectory.</p>
+<p>Because VO estimates motion incrementally from frame to frame without global references, small errors compound into unbounded <strong>drift</strong> over time. Key sources of drift include: (i) feature localization noise and outlier matches (e.g., from repetitive textures or dynamic objects), (ii) imperfect camera intrinsic/extrinsic calibration or lens distortion residuals, (iii) scale ambiguity and scale drift in monocular setups (since a single camera cannot directly observe metric distance), and (iv) inaccurate triangulation of distant points with small parallax.</p>
+<p>An <strong>IMU</strong> complements cameras directly by measuring linear acceleration and angular velocity at high rate (typically 100–400 Hz, far above the 20–30 Hz camera frame rate). Between camera frames, IMU pre-integration provides an accurate short-term motion prior that improves feature tracking during rapid motion, bridges brief visual dropouts, makes metric scale observable even with a monocular camera, and anchors roll and pitch to the gravity vector. In return, visual observations continuously constrain the IMU's accumulating integration drift and time-varying accelerometer and gyroscope biases.</p>
+<p>A classic <strong>failure case</strong> for visual odometry is <strong>rapid motion combined with low-light or motion-blurred imagery</strong> (for example, aggressive rotation inside a dim warehouse). Severe motion blur smears pixel gradients and breaks brightness constancy, causing optical-flow tracks and descriptor matches to fail simultaneously; in low light, sensor noise dominates real texture and drops the count of trackable corners below the threshold needed for pose estimation. Even with an IMU, prolonged visual loss causes position error to grow quadratically as accelerometer bias errors integrate unchecked.</p>
+
+<h3>2.2 Lidar Odometry</h3>
+<p>Lidar odometry (LO) estimates incremental 6-DoF platform motion by registering consecutive 3D point-cloud scans from a spinning or solid-state laser scanner. A standard pipeline begins with scan preprocessing: range filtering, voxel-grid downsampling to bound computational cost, and motion distortion correction (deskewing) to compensate for sensor movement during a sweep. The front-end then associates each point in the incoming scan with nearby points, planes, or edge features in either the previous scan or a local submap (commonly stored in a k-d tree or voxel hash map). Next, Iterative Closest Point (ICP) or a feature-based variant minimizes geometric registration residuals—such as point-to-point, point-to-plane, or distribution-to-distribution distances—using iterative nonlinear least squares (e.g., Gauss-Newton or Levenberg-Marquardt) to solve for the relative rigid transformation. The aligned scan is then merged into the local map to maintain tracking consistency for subsequent frames.</p>
+<p>Like VO, LO has no global position anchor, so small per-scan alignment errors accumulate into <strong>drift</strong>. Common sources include: (i) sensor ranging noise and sparse vertical sampling (especially on 16-beam scanners), (ii) motion-distortion residuals during aggressive maneuvers when deskewing relies on a constant-velocity assumption, (iii) dynamic objects (pedestrians, vehicles) violating the static-world assumption and biasing ICP correspondences, (iv) imperfect scan-to-map discretization or downsampling artifacts, and (v) weak geometric constraints along certain axes.</p>
+<p>Adding an <strong>IMU</strong> significantly strengthens LO during fast or aggressive motion. High-rate angular velocity and acceleration measurements allow accurate <strong>point-cloud deskewing</strong> within each lidar sweep (eliminating stretching and bending of walls during turns), provide a strong initial pose guess so ICP converges reliably without falling into local minima, and stabilize pose estimation briefly when geometry becomes ambiguous. Conversely, geometric lidar registration continuously bounds IMU velocity and bias drift.</p>
+<p>A canonical <strong>failure case</strong> for lidar odometry is <strong>long-axis geometric degeneracy in a featureless straight corridor or tunnel</strong>. Because smooth parallel walls, floor, and ceiling constrain motion perpendicular to the corridor (lateral position, height, roll, pitch, and yaw), surface normals along the forward travel direction are nearly absent. As a result, the translational block of the point-to-plane ICP Hessian becomes ill-conditioned along the corridor axis, allowing the estimated pose to slip forward or backward with almost zero residual penalty—causing large longitudinal drift despite seemingly tight wall alignment.</p>
+
+<h2>3. The Two Papers</h2>
+
+<div class="keep-together">
+<h3>3.1 Paper 7: cuVSLAM (NVIDIA GPU) [1]</h3>
+<p class="small">A. Korovko, D. Slepichev, A. Efitorov, A. Dzhumamuratova, V. Kuznetsov, J. Biswas, H. Rabeti, and S. Pouya, &ldquo;cuVSLAM: CUDA accelerated visual odometry and mapping,&rdquo; <em>arXiv:2506.04359v3</em>, Jul. 2025.</p>
+<table>
+  <tr><th style="width:23%">Field</th><th>Summary</th></tr>
+  <tr><td><strong>Problem addressed</strong></td><td>Traditional visual SLAM systems often struggle to hit real-time rates on embedded hardware, assume rigid single-sensor layouts (e.g., one stereo pair), and under-use GPU parallelism. cuVSLAM targets real-time, CUDA-accelerated visual/visual-inertial odometry and mapping across arbitrary rigs from 1 RGB camera up to 32 synchronized cameras.</td></tr>
+  <tr><td><strong>Method, in 4 to 6 steps</strong></td><td><ol style="margin:0;padding-left:16px">
+    <li>Detect sparse Shi-Tomasi corners on GPU and track them temporally and across stereo pairs with pyramidal Lucas-Kanade optical flow (Sec. 2.1 &amp; 2.2.1, pp. 3, 6).</li>
+    <li>For multi-stereo rigs, build a Frustum Intersection Graph (FIG) at startup to organize arbitrary camera pairs for cross-pair tracking (Sec. 2.2.2, p. 6).</li>
+    <li>Estimate each regular frame's 6-DoF pose by minimizing reprojection error against local 3D landmarks (PnP), optionally fusing IMU pre-integration or photometric/depth residuals (Sec. 2.2.1&ndash;2.2.4, Eqs. (4), (13), pp. 6&ndash;7).</li>
+    <li>Spawn a keyframe when active tracks drop below a threshold, triangulate new 3D landmarks, and insert them into the local map (Sec. 2.2.1, p. 6).</li>
+    <li>Refine local keyframe poses and landmarks via asynchronous Sparse Bundle Adjustment (SBA) (Sec. 2.2.1, p. 6).</li>
+    <li>Suppress long-term drift with an asynchronous loop-closure module using kd-tree spatial search, 9&times;9 pyramidal patch tracking, relative pose estimation, and pose-graph optimization (Sec. 2.3, Eqs. (14)&ndash;(15), pp. 7&ndash;8).</li>
+  </ol></td></tr>
+  <tr><td><strong>Sensors and datasets</strong></td><td><strong>Sensors:</strong> 1&ndash;32 RGB cameras (mono, stereo, multi-stereo), RGB-D (mono-depth), optional 6-axis IMU (requires NVIDIA CUDA GPU).<br><strong>Datasets (Sec. 3.2, p. 9):</strong> AR-table, ICL-NUIM, TUM RGB-D (mono-depth); EuRoC MAV and KITTI 00&ndash;10 (stereo); EuRoC MAV and TUM-VI Room (stereo-inertial); TartanGround, TartanAir V2 Hard, and proprietary R2B Carter robot dataset (multi-stereo).</td></tr>
+  <tr><td><strong>Metric</strong></td><td>Average relative translation error (<code>avgRTE</code>, %), average relative rotation error (<code>avgRE</code>, deg), and RMSE absolute pose error (<code>RMSE APE</code>, m) via <code>evo</code> with alignment and scale correction (Sec. 3.2, p. 9); runtime as per-call track latency (ms) and net CPU/GPU utilization (%) (Table 1, p. 8).</td></tr>
+  <tr><td><strong>Main result (table &amp; page)</strong></td><td><strong>Table 2 (p. 9), EuRoC MAV (dataset average):</strong> Stereo Odom <code>0.29% / 1.96&deg; / 0.13 m</code> (SLAM: <code>0.17% / 1.12&deg; / 0.054 m</code>); Stereo-Inertial Odom <code>0.39% / 2.69&deg; / 0.19 m</code> (SLAM: <code>0.29% / 2.27&deg; / 0.13 m</code>).<br><strong>Table 2 (p. 9), KITTI:</strong> Stereo Odom <code>0.33% / 3.00 m</code> (SLAM: <code>0.27% / 1.98 m</code>).<br><strong>Table 1 (p. 8), Runtime:</strong> RTX 4090 / Jetson AGX Orin (64 GB): Stereo <code>0.4 / 1.8 ms</code>; Stereo-Inertial <code>1.3 / 3.8 ms</code> (1.3% CPU, 2.2% GPU at 30 FPS on Jetson).</td></tr>
+  <tr><td><strong>One limitation stated</strong></td><td>Relies on NVIDIA CUDA hardware (Abstract, p. 1; Sec. 5, p. 12). In live Stereo-Inertial mode, camera rate had to be lowered from 60 FPS to 30 FPS so 6&ndash;7 IMU samples (200 Hz) fell between frames (Sec. 3.1, p. 8). Mono-Depth at 720p reached 37.7 ms/call on Jetson AGX Orin, dropping ~50% of frames at 30 FPS (Appendix A.2, p. 20).</td></tr>
+</table>
+</div>
+
+<div class="keep-together">
+<h3>3.2 Paper 9: VINS-Fusion [2]</h3>
+<p class="small">T. Qin, J. Pan, S. Cao, and S. Shen, &ldquo;A General Optimization-based Framework for Local Odometry Estimation with Multiple Sensors,&rdquo; <em>arXiv:1901.03638v1</em>, Jan. 2019.</p>
+<table>
+  <tr><th style="width:23%">Field</th><th>Summary</th></tr>
+  <tr><td><strong>Problem addressed</strong></td><td>Most visual and visual-inertial estimators are tailored to one rigid sensor suite (e.g., monocular + IMU only) and cannot easily transfer across platforms or tolerate sensor dropout. VINS-Fusion provides a general optimization-based framework treating every sensor as a modular factor sharing common state variables, supporting stereo, mono+IMU, and stereo+IMU interchangeably.</td></tr>
+  <tr><td><strong>Method, in 4 to 6 steps</strong></td><td><ol style="margin:0;padding-left:16px">
+    <li>Define the sliding-window state vector: body poses (<em>p<sub>t</sub>, R<sub>t</sub></em>), optional inverse feature depths <em>&lambda;<sub>i</sub></em>, and optional IMU velocities and biases (<em>v<sub>t</sub>, b<sub>a<sub>t</sub></sub>, b<sub>g<sub>t</sub></sub></em>) (Sec. IV-A.1, Eq. (1), p. 3).</li>
+    <li>Detect corner features in each frame, track them temporally with KLT optical flow, and match left-to-right features in stereo setups (Sec. IV-B.1, p. 3).</li>
+    <li>Formulate camera reprojection residual factors using known offline intrinsics and extrinsics (Sec. IV-B.1, p. 3).</li>
+    <li>When an IMU is active, pre-integrate raw acceleration and gyroscope readings between consecutive keyframes to construct IMU residual factors (Sec. IV-B, pp. 3&ndash;4).</li>
+    <li>Solve the combined nonlinear least-squares (maximum-likelihood bundle adjustment) problem plus marginalization prior via Gauss-Newton / Ceres Solver iterations on the rotation manifold (Sec. IV-A.2 &amp; IV-C, Eqs. (2)&ndash;(7), pp. 3&ndash;4).</li>
+    <li>Marginalize old states to bound window size and carry forward the linearized prior (<em>H<sub>p</sub>, b<sub>p</sub></em>) to the next iteration (Sec. IV-D, p. 4).</li>
+  </ol></td></tr>
+  <tr><td><strong>Sensors and datasets</strong></td><td><strong>Sensors:</strong> CPU-only; stereo cameras, monocular camera + IMU, or stereo cameras + IMU (extensible to GPS/global factors).<br><strong>Datasets (Sec. V, pp. 5&ndash;6):</strong> EuRoC MAV (all 11 sequences: <code>MH_01&ndash;05</code>, <code>V1_01&ndash;03</code>, <code>V2_01&ndash;03</code>; 20 Hz stereo + 200 Hz IMU) and 3 custom handheld outdoor sequences (<code>outdoor1&ndash;3</code>, 224&ndash;232 m, stereo + DJI A3 IMU + GPS GT).</td></tr>
+  <tr><td><strong>Metric</strong></td><td>Trajectory RMSE (m) against ground truth, plus translational and rotational Relative Pose Error (RPE, m and deg) over 2&ndash;40 m / 50 m segments (Table I, Figs. 4&ndash;5, p. 5; Table II, Fig. 8, p. 6).</td></tr>
+  <tr><td><strong>Main result (table &amp; page)</strong></td><td><strong>Table I (p. 5), EuRoC MAV RMSE (m):</strong> <code>MH_01</code>: stereo <code>0.54</code>, mono+imu <code>0.18</code>, stereo+imu <code>0.24</code> (OKVIS <code>0.16</code>). <code>MH_05</code>: <code>0.50 / 0.25 / 0.19</code> (OKVIS <code>0.47</code>). <strong><code>V1_02</code> (75.72 m): stereo <code>0.23</code>, mono+imu <code>0.09</code>, stereo+imu <code>0.10</code></strong> (OKVIS <code>0.20</code>). <code>V2_02</code>: <code>0.20 / 0.11 / 0.10</code> (OKVIS <code>0.16</code>).<br><strong>Table II (p. 6), Outdoor (m):</strong> <code>outdoor1</code>: <code>1.85 / 0.71 / 0.52</code>; <code>outdoor2</code>: <code>2.35 / 0.56 / 0.43</code>; <code>outdoor3</code>: <code>2.59 / 0.65 / 0.75</code>.</td></tr>
+  <tr><td><strong>One limitation stated</strong></td><td>Estimates <em>local</em> odometry only and accumulates drift without global sensor fusion; extending it with global sensors (such as GPS) is left as future work (Sec. VI, p. 6). Stereo-only mode also fails (<code>&times;</code>) on <code>V1_03</code> and <code>V2_03</code> (Table I, p. 5) and exhibits noticeable drift without IMU assistance (Sec. V, pp. 5&ndash;6).</td></tr>
+</table>
+</div>
+
+<p class="small"><strong>Shared benchmark note:</strong> Both papers evaluate on <strong>EuRoC MAV</strong> [3]. VINS-Fusion reports per-sequence RMSE (Table I, p. 5), while cuVSLAM reports the dataset average across EuRoC sequences (Table 2, p. 9; <code>V2_03</code> excluded from stereo-only mode).</p>
+
+<h2>4. Experimental Setup</h2>
+<h3>4.1 Hardware, Software, and Repository</h3>
+<table>
+  <tr><th style="width:24%">Component</th><th>Specification</th><th style="width:24%">Component</th><th>Specification</th></tr>
+  <tr><td><strong>CPU</strong></td><td>Intel Core i5-8365U @ 1.60 GHz (8 threads)</td><td><strong>OS / ROS 2</strong></td><td>Ubuntu 24.04.4 LTS / Jazzy Jalisco</td></tr>
+  <tr><td><strong>RAM / Storage</strong></td><td>15 GiB RAM / NVMe SSD (168 GiB free)</td><td><strong>Libraries</strong></td><td>Eigen 3.4.0, OpenCV 4.6.0, Ceres 2.2.0, glog 0.6.0</td></tr>
+  <tr><td><strong>GPU</strong></td><td>Intel UHD 620 (no NVIDIA CUDA GPU)</td><td><strong>Eval tools</strong></td><td><code>evo</code> 1.38.3, <code>rosbags</code> 0.11.11 (Python venv)</td></tr>
+  <tr><td><strong>Repository</strong></td><td colspan="3"><code>https://github.com/yangfuyuan/vins_fusion_ros2</code> &mdash; commit <code>0cdd0224b210ec40fdd951eca8a1973c18a7dc26</code> (2026-03-27), built with <code>MAKEFLAGS="-j4" colcon build --symlink-install --cmake-args -DCMAKE_BUILD_TYPE=Release</code> (12 min 37 s; <code>-j4</code> to fit free RAM).</td></tr>
+</table>
+
+<h3>4.2 Dataset, Conversion, and Parameters</h3>
+<p>We selected <strong>EuRoC MAV <code>V1_02_medium</code></strong> (Vicon Room 1; 752&times;480 grayscale stereo @ 20 Hz on <code>/cam0/image_raw</code> and <code>/cam1/image_raw</code>, 200 Hz ADIS16448 IMU on <code>/imu0</code>, 94.17 s bag duration, 83.51 s / 75.89 m ground-truth path). Using resumable HTTP Range requests (<code>scripts/download_and_convert_v1_02.sh</code>), only the 832 MB compressed <code>V1_02_medium.bag</code> stream was extracted from ETH Research Collection's 5.7 GB <code>vicon_room1.zip</code>, inflated to 1,251,654,819 bytes (CRC32 <code>0x540b042f</code> verified), and converted to ROS 2 SQLite3 format using <code>rosbags-convert</code>. Ground truth (16,702 poses from <code>V102_groundtruth.csv</code>) was converted to TUM format in <code>results/V1_02_medium_gt.tum</code>.</p>
+<p>Part 3 uses <code>euroc_stereo_imu_config.yaml</code> with all CPU-mode settings unchanged from upstream (<code>use_gpu: 0</code>, <code>use_gpu_acc_flow: 0</code>, <code>use_gpu_ceres: 0</code>, <code>max_cnt: 150</code>, <code>min_dist: 30</code>, <code>freq: 10</code>, <code>F_threshold: 1.0</code>, <code>max_solver_time: 0.04</code>, <code>max_num_iterations: 8</code>, <code>keyframe_parallax: 10.0</code>, <code>estimate_extrinsic: 0</code>). Only <code>output_path</code> was changed from upstream paths (including the hardcoded <code>/home/tony-ws1/output/</code> in <code>euroc_stereo_config.yaml</code>) to <code>/home/misganaw/odometry_ws/output/</code>. Trajectories were captured directly from <code>/odometry</code> in TUM format via <code>scripts/record_tum.py</code>.</p>
+
+<h3>4.3 Problems Encountered and Fixes</h3>
+<table>
+  <tr><th style="width:24%">Issue</th><th style="width:32%">Symptom &amp; Diagnosis</th><th>Fix / Workaround</th></tr>
+  <tr><td><strong>Missing apt libraries</strong></td><td>Pre-build check showed <code>libgoogle-glog-dev</code> and <code>libceres-dev</code> absent (Eigen 3.4 &amp; OpenCV 4.6 present).</td><td>Installed via <code>sudo apt install -y libgoogle-glog-dev libceres-dev</code> (Ceres 2.2.0, glog 0.6.0).</td></tr>
+  <tr><td><strong>Ceres 2.2 removed API</strong></td><td>Repo targets Humble/Ceres 2.1; Ubuntu 24.04 ships Ceres 2.2, which removed <code>ceres::LocalParameterization</code> and <code>QuaternionParameterization</code>.</td><td>Ported <code>pose_local_parameterization.{h,cpp}</code> and <code>EigenQuaternionParameterization.{h,cc}</code> to <code>ceres::Manifold</code>; switched <code>initial_sfm.cpp</code> to <code>ceres::QuaternionManifold</code> (saved in <code>configs/vins_fusion_jazzy_ceres22.patch</code>).</td></tr>
+  <tr><td><strong>Jazzy <code>cv_bridge</code> &amp; C++17</strong></td><td><code>vins_estimator.cpp</code> and <code>visualization.cpp</code> included removed <code>cv_bridge.h</code>; CMake files set C++14.</td><td>Updated includes to <code>&lt;cv_bridge/cv_bridge.hpp&gt;</code> and bumped <code>CMAKE_CXX_STANDARD</code> to <code>17</code> in both <code>CMakeLists.txt</code> files.</td></tr>
+  <tr><td><strong>Dataset download &amp; size</strong></td><td>Legacy <code>robotics.ethz.ch</code> URL timed out; ETH Research Collection bundles Room 1 into a 5.7 GB zip; initial Wi-Fi was ~21&ndash;24 KB/s.</td><td>Wrote a resumable HTTP Range extractor downloading only <code>V1_02_medium.bag</code> (832 MB), verified CRC32, and completed in 1 min 49 s on faster Wi-Fi.</td></tr>
+  <tr><td><strong>Unknown bag msg type</strong></td><td>Bag includes <code>/fcu/motor_speed</code> (<code>asctec_hl_comm/msg/MotorSpeed</code>), unavailable in Jazzy.</td><td>Played only required topics via <code>--topics /cam0/image_raw /cam1/image_raw /imu0</code>.</td></tr>
+  <tr><td><strong>Empty <code>vio.csv</code> file</strong></td><td><code>~/odometry_ws/output/vio.csv</code> remained 0 bytes after successful runs.</td><td>Subscribed directly to <code>/odometry</code> and wrote TUM timestamps/poses with <code>scripts/record_tum.py</code>.</td></tr>
+  <tr><td><strong><code>ros2 run</code> orphan &amp; 1&times; drops</strong></td><td>Killing <code>ros2 run</code> left the C++ child alive, causing cross-talk into the next run; at 1.0&times;, CPU drops diverged <code>stereo</code> at pose 72.</td><td>Invoked <code>vins_fusion_ros2_node</code> directly under <code>ROS_DOMAIN_ID=17</code>; ran <code>mono+imu</code> and <code>stereo</code> at <code>0.5&times;</code> playback for full-duration tracking.</td></tr>
+</table>
+
+<h2>5. Results (Part 3: VINS-Fusion Stereo + IMU)</h2>
+
+<div class="fig-single">
+  <img src="../plots/rviz_stereo_imu.png" alt="Live RViz2 Visualization of VINS-Fusion" style="max-width:74%">
+  <div class="caption">Figure 1: Live RViz2 visualization (<code>configs/vins_rviz_config.rviz</code>, Fixed Frame: <code>world</code>) during <code>V1_02_medium_ros2</code> playback showing the estimated green 3D trajectory (<code>/path</code>) and sliding-window map points (<code>/margin_cloud</code>, <code>/keyframe_point</code>). Full 1:41.8 s 720p H.264 recording submitted as <code>comb17_vins_fusion_rviz.mp4</code>.</div>
+</div>
+
+<p>Trajectory accuracy was evaluated with <code>evo</code> 1.38.3 using <strong>SE(3) Umeyama alignment</strong> (scale fixed at 1.0, nearest-time association within 0.01 s) against <code>V1_02_medium_gt.tum</code> (16,702 poses, 75.89 m). Relative Pose Error (RPE) uses translational error over consecutive <strong>&Delta; = 1.0 m</strong> segments.</p>
+
+<table>
+  <tr>
+    <th>Metric (<code>V1_02_medium</code>, <code>stereo+imu</code>)</th>
+    <th class="num">RMSE (m)</th>
+    <th class="num">Mean (m)</th>
+    <th class="num">Median (m)</th>
+    <th class="num">Min (m)</th>
+    <th class="num">Max (m)</th>
+    <th class="num">Std (m)</th>
+    <th class="num">Pairs</th>
+  </tr>
+  <tr>
+    <td><strong>ATE</strong> (translation, SE(3) aligned)</td>
+    <td class="num"><strong>0.1102</strong></td>
+    <td class="num">0.1002</td>
+    <td class="num">0.0906</td>
+    <td class="num">0.0255</td>
+    <td class="num">0.2511</td>
+    <td class="num">0.0460</td>
+    <td class="num">597</td>
+  </tr>
+  <tr>
+    <td><strong>RPE</strong> (translation, &Delta; = 1.0 m)</td>
+    <td class="num"><strong>0.0600</strong></td>
+    <td class="num">0.0564</td>
+    <td class="num">0.0547</td>
+    <td class="num">0.0139</td>
+    <td class="num">0.1144</td>
+    <td class="num">0.0206</td>
+    <td class="num">66</td>
+  </tr>
+</table>
+<p class="small">Aligned trajectory duration: <strong>78.80 s</strong> (vs. 83.50 s GT); path length: <strong>72.64 m</strong> (vs. 75.89 m GT). The slight start/end offset reflects initialization wait time and final bag closeout. Notice the paper reports <code>0.10 m</code> RMSE on <code>V1_02</code> (Table I, p. 5) [2].</p>
+
+<div class="fig-grid">
+  <div class="fig-box">
+    <img src="../plots/vins_stereo_imu_traj_trajectories.png" alt="3D Trajectory Overlay">
+    <div class="caption">(a) 3D trajectory overlay: VINS-Fusion (<code>stereo+imu</code>, blue) vs. ground truth (dashed gray).</div>
+  </div>
+  <div class="fig-box">
+    <img src="../plots/vins_stereo_imu_ape_map.png" alt="APE Error Map">
+    <div class="caption">(b) XY trajectory colored by APE translation error (RMSE 0.110 m, max 0.251 m).</div>
+  </div>
+</div>
+
+<div class="fig-grid">
+  <div class="fig-box">
+    <img src="../plots/vins_stereo_imu_ape_raw.png" alt="APE vs Time">
+    <div class="caption">(c) Absolute Pose Error (ATE) over time (597 aligned pose pairs).</div>
+  </div>
+  <div class="fig-box">
+    <img src="../plots/vins_stereo_imu_rpe_raw.png" alt="RPE vs Time">
+    <div class="caption">(d) Relative Pose Error (RPE, &Delta; = 1.0 m) across 66 consecutive segments.</div>
+  </div>
+</div>
+
+<h2>6. Discussion</h2>
+
+<h3>6.1 Comparison with Published VINS-Fusion Result (Part 3.4)</h3>
+<p>On EuRoC <code>V1_02_medium</code> in <code>stereo+imu</code> mode, our ROS 2 Jazzy replication achieved an ATE RMSE of <strong>0.1102 m</strong>, compared to <strong>0.10 m</strong> reported in Table I (p. 5) of Qin <em>et al.</em> [2]—a difference of just <strong>+0.010 m (1.0 cm)</strong>. That tight agreement validates both our Ceres 2.2 <code>Manifold</code> port and our ROS 2 bag conversion pipeline. The small residual gap is readily explained by: (i) evaluating the published <code>/odometry</code> stream (597 poses, 72.64 m) rather than the paper's offline saved pose-graph/estimator output (75.72 m), (ii) differences between Ceres Solver 2.2 and the original 1.x/2.1 versions, and (iii) minor scheduling jitter during live <code>1.0&times;</code> CPU playback on an ultrabook i5-8365U (whereas HKUST evaluated on desktop hardware).</p>
+
+<h3>6.2 Comparison of cuVSLAM and VINS-Fusion (Part 4)</h3>
+<table>
+  <tr><th style="width:17%">Aspect</th><th style="width:41%">Paper 7: cuVSLAM [1]</th><th style="width:42%">Paper 9: VINS-Fusion [2]</th></tr>
+  <tr><td><strong>Sensors</strong></td><td>1&ndash;32 RGB cameras (mono, stereo, multi-stereo), RGB-D, optional 6-axis IMU</td><td>Stereo cameras, mono camera + IMU, or stereo cameras + IMU (extensible to GPS)</td></tr>
+  <tr><td><strong>Dataset</strong></td><td>EuRoC MAV (dataset average; <code>V2_03</code> excluded in stereo-only) [1, Table 2, p. 9]</td><td>EuRoC MAV (all 11 sequences individually; we replicate <code>V1_02_medium</code>) [2, Table I, p. 5]</td></tr>
+  <tr><td><strong>Error (EuRoC)</strong></td><td>Stereo Odom: <code>0.13 m</code> APE (<code>0.29%</code> avgRTE)<br>Stereo SLAM: <strong><code>0.054 m</code></strong> APE (<code>0.17%</code>)<br>Stereo-Inertial Odom: <code>0.19 m</code> (<code>0.39%</code>)<br>Stereo-Inertial SLAM: <strong><code>0.13 m</code></strong> (<code>0.29%</code>)</td><td><code>V1_02_medium</code> paper RMSE: <code>0.23 m</code> (stereo), <code>0.09 m</code> (mono+imu), <strong><code>0.10 m</code></strong> (stereo+imu).<br>Our Part 3 (<code>stereo+imu</code>): <strong><code>0.1102 m</code></strong> ATE / <strong><code>0.0600 m</code></strong> RPE (&Delta;=1 m)</td></tr>
+  <tr><td><strong>Runtime</strong></td><td>RTX 4090 / Jetson AGX Orin (64 GB) track latency: Stereo <code>0.4 / 1.8 ms</code>; Stereo-Inertial <code>1.3 / 3.8 ms</code> (1.3% CPU, 2.2% GPU at 30 FPS on Jetson) [1, Table 1, p. 8]</td><td>CPU-only sliding-window solver (<code>max_solver_time: 0.04 s</code>, 10&ndash;20 Hz real-time; no unified ms table in paper). Our run: real-time <code>1.0&times;</code> on i5-8365U (<code>stereo+imu</code>); <code>0.5&times;</code> for ablation</td></tr>
+  <tr><td><strong>Hardware</strong></td><td><strong>Requires NVIDIA CUDA GPU</strong> (desktop RTX or Jetson Orin)</td><td><strong>CPU-only</strong> (runs on Intel Core i5-8365U, 15 GiB RAM)</td></tr>
+  <tr><td><strong>Failure cases</strong></td><td>Mono-depth 720p drops ~50% frames on Jetson AGX Orin (37.7 ms &gt; 33.3 ms); single stereo loses tracks faster than multi-stereo; Stereo-Inertial capped at 30 FPS for IMU integration; unusable without CUDA</td><td>Stereo-only fails (<code>&times;</code>) on <code>V1_03</code> &amp; <code>V2_03</code> and drifts substantially without IMU; local odometry drifts unboundedly without global sensors (e.g., GPS) or loop closure</td></tr>
+</table>
+
+<p>On the shared <strong>EuRoC MAV</strong> benchmark, <strong>cuVSLAM</strong> in SLAM mode achieves lower average absolute error (<code>0.054 m</code> stereo, <code>0.13 m</code> stereo-inertial) than <strong>VINS-Fusion</strong>'s local odometry across difficult sequences primarily because cuVSLAM couples asynchronous sparse bundle adjustment with an active <strong>loop-closure and global pose-graph optimization module</strong> that suppresses accumulated drift, whereas the VINS-Fusion paper [2] evaluates <em>local odometry only</em>. In <strong>pure odometry mode</strong> with IMU fusion, however, VINS-Fusion's tightly coupled sliding-window nonlinear optimization is highly competitive (<code>0.10 m</code> paper / <code>0.110 m</code> ours on <code>V1_02_medium</code>, vs. cuVSLAM Odom's <code>0.19 m</code> EuRoC average) because joint visual-inertial pre-integration and marginalization extract strong metric constraints from 200 Hz IMU data. Practically, the decisive trade-off is <strong>hardware versus latency</strong>: cuVSLAM delivers sub-4 ms GPU tracking and scales to multi-stereo rigs on Jetson/RTX platforms, whereas VINS-Fusion runs accurately on commodity CPU-only laptops without specialized CUDA hardware.</p>
+
+<h2>7. Conclusion</h2>
+<p>This study compared cuVSLAM and VINS-Fusion and successfully replicated VINS-Fusion natively on Ubuntu 24.04 / ROS 2 Jazzy with Ceres 2.2 on CPU-only hardware. On EuRoC <code>V1_02_medium</code>, our stereo-inertial replication achieved <strong>0.1102 m ATE RMSE</strong> and <strong>0.0600 m RPE RMSE</strong>, closely reproducing the paper's 0.10 m result within 1 cm. Controlled ablation across sensor modes (Appendix B) confirmed that fusing the 200 Hz IMU cuts stereo drift by 3.3&times; (0.3655 m to 0.1102 m), demonstrating why tightly coupled inertial integration is critical for robust visual ego-motion estimation. While cuVSLAM excels in speed, multi-camera scalability, and loop-closed SLAM on NVIDIA GPUs, VINS-Fusion remains an accurate, flexible, CPU-accessible baseline.</p>
+
+<div class="refs">
+<h2>References</h2>
+<p>[1] A. Korovko, D. Slepichev, A. Efitorov, A. Dzhumamuratova, V. Kuznetsov, J. Biswas, H. Rabeti, and S. Pouya, &ldquo;cuVSLAM: CUDA accelerated visual odometry and mapping,&rdquo; <em>arXiv:2506.04359</em>, Jul. 2025.</p>
+<p>[2] T. Qin, J. Pan, S. Cao, and S. Shen, &ldquo;A general optimization-based framework for local odometry estimation with multiple sensors,&rdquo; <em>arXiv:1901.03638</em>, Jan. 2019.</p>
+<p>[3] M. Burri, J. Nikolic, P. Gohl, T. Schneider, J. Rehder, S. Omari, M. W. Achtelik, and R. Siegwart, &ldquo;The EuRoC micro aerial vehicle datasets,&rdquo; <em>Int. J. Robot. Res.</em>, vol. 35, no. 10, pp. 1157&ndash;1163, 2016.</p>
+</div>
+
+<div class="page-break"></div>
+
+<h2>Appendix B: Additional Analysis &mdash; Multi-Sensor Ablation on <code>V1_02_medium</code> (Part 6 Bonus)</h2>
+
+<p>Because cuVSLAM requires an NVIDIA CUDA GPU unavailable on this laptop, we evaluate VINS-Fusion's core modularity claim by running <strong>all three supported sensor configurations</strong> (<code>stereo+imu</code>, <code>mono+imu</code>, and <code>stereo</code> without IMU) on the exact same EuRoC <code>V1_02_medium_ros2</code> bag, hardware, and <code>evo</code> settings (SE(3) Umeyama alignment, max timestamp diff 0.01 s, RPE &Delta; = 1.0 m consecutive pairs). All feature-tracker and solver parameters (<code>max_cnt: 150</code>, <code>min_dist: 30</code>, <code>freq: 10</code>, <code>max_solver_time: 0.04</code>, <code>max_num_iterations: 8</code>) were kept identical. To prevent CPU frame drops and eliminate the orphaned child-process cross-talk encountered during initial <code>1.0&times;</code> tests (Section 4.3), both additional modes were launched directly from the C++ binary under <code>ROS_DOMAIN_ID=17</code> at <code>0.5&times;</code> playback rate.</p>
+
+<table>
+  <tr>
+    <th>Sensor Mode</th>
+    <th class="num">Paper Table I<br>RMSE (m) [2]</th>
+    <th class="num">Our ATE<br>RMSE (m)</th>
+    <th class="num">ATE Mean / Median / Max (m)</th>
+    <th class="num">ATE Std<br>(m)</th>
+    <th class="num">RPE RMSE,<br>&Delta;=1 m (m)</th>
+    <th class="num">RPE Max<br>(m)</th>
+    <th class="num">Poses</th>
+    <th class="num">Length<br>(m)</th>
+  </tr>
+  <tr>
+    <td><strong><code>stereo+imu</code></strong> <em>(Part 3, 1.0&times;)</em></td>
+    <td class="num">0.10</td>
+    <td class="num"><strong>0.1102</strong></td>
+    <td class="num">0.1002 / 0.0906 / 0.2511</td>
+    <td class="num">0.0460</td>
+    <td class="num">0.0600</td>
+    <td class="num">0.1144</td>
+    <td class="num">597</td>
+    <td class="num">72.64</td>
+  </tr>
+  <tr>
+    <td><strong><code>mono+imu</code></strong> <em>(Part 6, 0.5&times;)</em></td>
+    <td class="num">0.09</td>
+    <td class="num"><strong>0.1256</strong></td>
+    <td class="num">0.1155 / 0.1062 / 0.2574</td>
+    <td class="num">0.0495</td>
+    <td class="num"><strong>0.0480</strong></td>
+    <td class="num">0.0865</td>
+    <td class="num">1,077</td>
+    <td class="num">74.74</td>
+  </tr>
+  <tr>
+    <td><strong><code>stereo</code>, no IMU</strong> <em>(Part 6, 0.5&times;)</em></td>
+    <td class="num">0.23</td>
+    <td class="num"><strong>0.3655</strong></td>
+    <td class="num">0.3301 / 0.3272 / 0.6389</td>
+    <td class="num">0.1571</td>
+    <td class="num">0.1397</td>
+    <td class="num">0.6349</td>
+    <td class="num">1,383</td>
+    <td class="num">81.07</td>
+  </tr>
+</table>
+<p class="small">Ground truth (<code>V1_02_medium_gt.tum</code>): 16,702 poses, 83.51 s duration, 75.89 m path length. All trajectories and logs are stored in <code>results/</code> and plots in <code>plots/</code>.</p>
+
+<div class="fig-single">
+  <img src="../plots/all_modes_compare_trajectories.png" alt="All 3 modes trajectory overlay">
+  <div class="caption">Figure B.1: XY trajectory overlay on <code>V1_02_medium</code> comparing <code>stereo+imu</code> (blue), <code>mono+imu</code> (green), and <code>stereo</code> without IMU (red) against ground truth (dashed gray). Both inertial modes tightly hug the ground truth, whereas stereo-only exhibits visible corner drift.</div>
+</div>
+
+<div class="fig-grid">
+  <div class="fig-box">
+    <img src="../plots/vins_mono_imu_ape_map.png" alt="mono+imu APE map">
+    <div class="caption">Figure B.2: <code>mono+imu</code> APE error map (RMSE 0.126 m, 1,077 poses).</div>
+  </div>
+  <div class="fig-box">
+    <img src="../plots/vins_stereo_ape_map.png" alt="stereo APE map">
+    <div class="caption">Figure B.3: <code>stereo</code> (no IMU) APE error map (RMSE 0.366 m, 1,383 poses).</div>
+  </div>
+</div>
+
+<h3>Interpretation</h3>
+<ul>
+  <li><strong>Quantitative benefit of IMU fusion:</strong> Using identical stereo images, adding the 200 Hz IMU reduces <strong>ATE RMSE by 3.3&times;</strong> (<code>0.3655 m &rarr; 0.1102 m</code>), <strong>1 m RPE RMSE by 2.3&times;</strong> (<code>0.1397 m &rarr; 0.0600 m</code>), and <strong>maximum 1 m slip error by 5.6&times;</strong> (<code>0.6349 m &rarr; 0.1144 m</code>). Without inertial constraints, stereo-only overestimates total path length by <code>+5.18 m</code> (<code>81.07 m</code> vs. <code>75.89 m</code>).</li>
+  <li><strong>Why <code>mono+imu</code> nearly matches <code>stereo+imu</code>:</strong> Because <code>V1_02_medium</code> provides brisk translational excitation shortly after takeoff, monocular initialization recovers metric scale accurately via gravity and IMU pre-integration. It achieves the tightest local consistency (<strong>0.0480 m RPE RMSE</strong>) and closely tracks <code>stereo+imu</code> in ATE (<code>0.1256 m</code> vs. <code>0.1102 m</code>), echoing Paper Table I [2, p. 5] where <code>mono+imu</code> (<code>0.09 m</code>) slightly edges out <code>stereo+imu</code> (<code>0.10 m</code>).</li>
+  <li><strong>Agreement with published trend:</strong> All three runs reproduce HKUST's exact qualitative conclusion (both IMU-aided configurations dramatically outperform stereo-only). Modest absolute differences (<code>+0.01 m</code>, <code>+0.04 m</code>, <code>+0.14 m</code>) arise from live ROS 2 topic sampling, Ceres 2.2 differences, and single-pass CPU execution rather than offline frame-by-frame evaluation.</li>
+</ul>
+
+</body>
+</html>
