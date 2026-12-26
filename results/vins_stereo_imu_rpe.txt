@@ -1,0 +1,42 @@
+--------------------------------------------------------------------------------
+Loaded 16702 stamps and poses from: /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/V1_02_medium_gt.tum
+Loaded 600 stamps and poses from: /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu.tum
+--------------------------------------------------------------------------------
+Synchronizing trajectories (nearest_time method)...
+Timestamps are sorted, using binary search for matching.
+Found 597 of max. 600 possible matching timestamps between...
+	/home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/V1_02_medium_gt.tum
+and:	/home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu.tum
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[ 8.98356223e-01  4.39267597e-01  2.73738412e-04]
+ [-4.39233854e-01  8.98294598e-01 -1.18506509e-02]
+ [-5.45150468e-03  1.05258708e-02  9.99929741e-01]]
+Translation of alignment:
+[0.61511926 2.02188235 0.88387951]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Found 66 pairs with delta 1.0 (m) among 597 poses using consecutive pairs.
+Compared 66 relative pose pairs, delta = 1.0 (m) with consecutive pairs.
+Calculating RPE for translation part pose relation...
+--------------------------------------------------------------------------------
+RPE w.r.t. translation part (m)
+for delta = 1.0 (m) using consecutive pairs
+(with SE(3) Umeyama alignment)
+
+       max	0.114414
+      mean	0.056366
+    median	0.054713
+       min	0.013899
+      rmse	0.060029
+       sse	0.237832
+       std	0.020649
+
+--------------------------------------------------------------------------------
+Plotting results... 
+Plot saved to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/plots/vins_stereo_imu_rpe_raw.png
+Plot saved to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/plots/vins_stereo_imu_rpe_map.png
+--------------------------------------------------------------------------------
+Saving results to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu_rpe.zip...

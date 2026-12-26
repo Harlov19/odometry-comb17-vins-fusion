@@ -1,0 +1,40 @@
+--------------------------------------------------------------------------------
+Loaded 16702 stamps and poses from: /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/V1_02_medium_gt.tum
+Loaded 600 stamps and poses from: /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu.tum
+--------------------------------------------------------------------------------
+Synchronizing trajectories (nearest_time method)...
+Timestamps are sorted, using binary search for matching.
+Found 597 of max. 600 possible matching timestamps between...
+	/home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/V1_02_medium_gt.tum
+and:	/home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu.tum
+..with max. time diff.: 0.01 (s) and time offset: 0.0 (s).
+--------------------------------------------------------------------------------
+Aligning using Umeyama's method...
+Rotation of alignment:
+[[ 8.98356223e-01  4.39267597e-01  2.73738412e-04]
+ [-4.39233854e-01  8.98294598e-01 -1.18506509e-02]
+ [-5.45150468e-03  1.05258708e-02  9.99929741e-01]]
+Translation of alignment:
+[0.61511926 2.02188235 0.88387951]
+Scale correction: 1.0
+--------------------------------------------------------------------------------
+Compared 597 absolute pose pairs.
+Calculating APE for translation part pose relation...
+--------------------------------------------------------------------------------
+APE w.r.t. translation part (m)
+(with SE(3) Umeyama alignment)
+
+       max	0.251094
+      mean	0.100167
+    median	0.090616
+       min	0.025464
+      rmse	0.110207
+       sse	7.250865
+       std	0.045957
+
+--------------------------------------------------------------------------------
+Plotting results... 
+Plot saved to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/plots/vins_stereo_imu_ape_raw.png
+Plot saved to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/plots/vins_stereo_imu_ape_map.png
+--------------------------------------------------------------------------------
+Saving results to /home/misganaw/Documents/SchoolWork/4-th-Year/Robotics/Assignment/comb17-odometry/results/vins_stereo_imu_ape.zip...

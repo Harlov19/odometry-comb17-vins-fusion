@@ -1,0 +1,26 @@
+WARNING: Logging before InitGoogleLogging() is written to STDERR
+I20261224 21:41:58.459056 52788 parameters.h:102] USE_IMU: 1
+I20261224 21:41:58.459424 52788 parameters.h:119] result path /home/misganaw/odometry_ws/output//vio.csv
+I20261224 21:41:58.461648 52788 parameters.h:170] STEREO: 1
+I20261224 21:41:58.461822 52788 estimator.cpp:83]  exitrinsic cam[0]: 
+ 0.0148655  -0.999881  0.0041403
+  0.999557  0.0149672  0.0257155
+-0.0257744 0.00375619   0.999661
+-0.0216401  -0.064677 0.00981073
+I20261224 21:41:58.461973 52788 estimator.cpp:83]  exitrinsic cam[1]: 
+ 0.0125553  -0.999755  0.0182238
+  0.999599  0.0130119  0.0251588
+-0.0253898  0.0179006   0.999517
+-0.0198436  0.0453689 0.00786212
+I20261224 21:42:09.051169 52818 estimator.cpp:320] Average acceleration:  9.21825 0.302372 -3.15447
+I20261224 21:42:09.051594 52818 estimator.cpp:326] init R0: 
+  0.325094 -0.0902346   0.941367
+         0  -0.995437 -0.0954176
+  0.945682  0.0310197  -0.323611
+I20261224 21:42:09.930540 52818 estimator.cpp:531] Initialization complete. Switching to NON_LINEAR mode.
+[INFO] [1798137742.234308412] [tum_recorder]: Recorded 100 poses
+[INFO] [1798137755.049406588] [tum_recorder]: Recorded 200 poses
+[INFO] [1798137768.094063024] [tum_recorder]: Recorded 300 poses
+[INFO] [1798137779.208602031] [tum_recorder]: Recorded 400 poses
+[INFO] [1798137791.200594167] [tum_recorder]: Recorded 500 poses
+[INFO] [1798137809.368758924] [tum_recorder]: Recorded 600 poses
