@@ -21,11 +21,12 @@ Addis Ababa University — Introduction to Robotics and Intelligent Systems (Lec
 
 ## Key Results — EuRoC MAV `V1_02_medium` (`75.89 m` GT)
 
-| Mode | Paper Table I RMSE | Our ATE RMSE (`SE(3)`) | Our RPE RMSE ($\Delta=1\text{ m}$) | Aligned Poses |
-| :--- | :---: | :---: | :---: | :---: |
-| **`stereo+imu`** *(Part 3)* | 0.10 m | **0.1102 m** | **0.0600 m** | 597 |
-| **`mono+imu`** *(Part 6)* | 0.09 m | **0.1256 m** | **0.0480 m** | 1,077 |
-| **`stereo` (no IMU)** *(Part 6)* | 0.23 m | **0.3655 m** | **0.1397 m** | 1,383 |
+| Mode | Playback | Paper Table I RMSE | Our ATE RMSE (`SE(3)`) | Our RPE RMSE ($\Delta=1\text{ m}$) | Aligned Poses |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`stereo+imu`** *(Part 3)* | `1.0×` | 0.10 m | **0.1102 m** | **0.0600 m** | 597 |
+| **`stereo+imu`** *(Part 6)* | `0.5×` | 0.10 m | **0.1136 m** | **0.0569 m** | 768 |
+| **`mono+imu`** *(Part 6)* | `0.5×` | 0.09 m | **0.1256 m** | **0.0480 m** | 1,077 |
+| **`stereo` (no IMU)** *(Part 6)* | `0.5×` | 0.23 m | **0.3655 m** | **0.1397 m** | 1,383 |
 
 ## Repository Structure
 - `configs/` — EuRoC YAML configs, camera intrinsics, RViz config, and `vins_fusion_jazzy_ceres22.patch`
