@@ -1,0 +1,232 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index ed2faea..d61bfd0 100755
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ cmake_minimum_required(VERSION 3.5)
+ project(vins_fusion_ros2)
+ 
+-set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD 17)
+ add_compile_options(-Wextra -Wpedantic)
+ 
+ set(CMAKE_BUILD_TYPE Release)
+diff --git a/src/vins_estimator.cpp b/src/vins_estimator.cpp
+index 48d7e48..707b8b0 100755
+--- a/src/vins_estimator.cpp
++++ b/src/vins_estimator.cpp
+@@ -1,4 +1,4 @@
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ #include <vins_fusion_ros2/vins_estimator.h>
+ 
+ VinsEstimator::VinsEstimator() : rclcpp::Node("vins_estimator") {
+diff --git a/src/visualization.cpp b/src/visualization.cpp
+index 130f03c..f5e84aa 100755
+--- a/src/visualization.cpp
++++ b/src/visualization.cpp
+@@ -1,4 +1,4 @@
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ #include <vins_fusion_ros2/visualization.h>
+ 
+ TimeStampSec fromMsg(const builtin_interfaces::msg::Time &msg) {
+diff --git a/vins/CMakeLists.txt b/vins/CMakeLists.txt
+index 29d17e0..7f9577a 100755
+--- a/vins/CMakeLists.txt
++++ b/vins/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.5)
+ project(vins)
+-set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD 17)
+ add_compile_options(-Wextra -Wpedantic)
+ 
+ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+diff --git a/vins/include/vins/factor/pose_local_parameterization.h b/vins/include/vins/factor/pose_local_parameterization.h
+index 34b61d1..906a7d1 100755
+--- a/vins/include/vins/factor/pose_local_parameterization.h
++++ b/vins/include/vins/factor/pose_local_parameterization.h
+@@ -15,10 +15,14 @@
+ 
+ #include <Eigen/Dense>
+ 
+-class PoseLocalParameterization : public ceres::LocalParameterization {
+-  virtual bool Plus(const double *x, const double *delta,
+-                    double *x_plus_delta) const;
+-  virtual bool ComputeJacobian(const double *x, double *jacobian) const;
+-  virtual int GlobalSize() const { return 7; };
+-  virtual int LocalSize() const { return 6; };
++class PoseLocalParameterization : public ceres::Manifold {
++ public:
++  bool Plus(const double *x, const double *delta,
++            double *x_plus_delta) const override;
++  bool PlusJacobian(const double *x, double *jacobian) const override;
++  bool Minus(const double *y, const double *x,
++             double *y_minus_x) const override;
++  bool MinusJacobian(const double *x, double *jacobian) const override;
++  int AmbientSize() const override { return 7; }
++  int TangentSize() const override { return 6; }
+ };
+diff --git a/vins/include/vins/gpl/EigenQuaternionParameterization.h b/vins/include/vins/gpl/EigenQuaternionParameterization.h
+index 3d08f0e..a8cff56 100755
+--- a/vins/include/vins/gpl/EigenQuaternionParameterization.h
++++ b/vins/include/vins/gpl/EigenQuaternionParameterization.h
+@@ -1,22 +1,27 @@
+ #ifndef EIGENQUATERNIONPARAMETERIZATION_H
+ #define EIGENQUATERNIONPARAMETERIZATION_H
+ 
+-#include "ceres/local_parameterization.h"
++#include "ceres/manifold.h"
+ 
+ namespace camodocal
+ {
+ 
+-class EigenQuaternionParameterization : public ceres::LocalParameterization
++class EigenQuaternionParameterization : public ceres::Manifold
+ {
+ public:
+     virtual ~EigenQuaternionParameterization() {}
+-    virtual bool Plus(const double* x,
+-                      const double* delta,
+-                      double* x_plus_delta) const;
+-    virtual bool ComputeJacobian(const double* x,
+-                                 double* jacobian) const;
+-    virtual int GlobalSize() const { return 4; }
+-    virtual int LocalSize() const { return 3; }
++    bool Plus(const double* x,
++              const double* delta,
++              double* x_plus_delta) const override;
++    bool PlusJacobian(const double* x,
++                      double* jacobian) const override;
++    bool Minus(const double* y,
++               const double* x,
++               double* y_minus_x) const override;
++    bool MinusJacobian(const double* x,
++                       double* jacobian) const override;
++    int AmbientSize() const override { return 4; }
++    int TangentSize() const override { return 3; }
+ 
+ private:
+     template<typename T>
+diff --git a/vins/src/factor/pose_local_parameterization.cpp b/vins/src/factor/pose_local_parameterization.cpp
+index 1b0d055..b3678e9 100755
+--- a/vins/src/factor/pose_local_parameterization.cpp
++++ b/vins/src/factor/pose_local_parameterization.cpp
+@@ -28,11 +28,40 @@ bool PoseLocalParameterization::Plus(const double *x, const double *delta,
+ 
+   return true;
+ }
+-bool PoseLocalParameterization::ComputeJacobian(const double *x,
+-                                                double *jacobian) const {
++bool PoseLocalParameterization::PlusJacobian(const double *x,
++                                             double *jacobian) const {
++  (void)x;
+   Eigen::Map<Eigen::Matrix<double, 7, 6, Eigen::RowMajor>> j(jacobian);
+   j.topRows<6>().setIdentity();
+   j.bottomRows<1>().setZero();
+ 
+   return true;
+ }
++bool PoseLocalParameterization::Minus(const double *y, const double *x,
++                                      double *y_minus_x) const {
++  Eigen::Map<const Eigen::Vector3d> p_y(y);
++  Eigen::Map<const Eigen::Quaterniond> q_y(y + 3);
++  Eigen::Map<const Eigen::Vector3d> p_x(x);
++  Eigen::Map<const Eigen::Quaterniond> q_x(x + 3);
++
++  Eigen::Map<Eigen::Vector3d> dp(y_minus_x);
++  Eigen::Map<Eigen::Vector3d> dtheta(y_minus_x + 3);
++
++  dp = p_y - p_x;
++  Eigen::Quaterniond dq = q_x.inverse() * q_y;
++  if (dq.w() < 0.0) {
++    dq.coeffs() *= -1.0;
++  }
++  dtheta = 2.0 * dq.vec();
++
++  return true;
++}
++bool PoseLocalParameterization::MinusJacobian(const double *x,
++                                              double *jacobian) const {
++  (void)x;
++  Eigen::Map<Eigen::Matrix<double, 6, 7, Eigen::RowMajor>> j(jacobian);
++  j.leftCols<6>().setIdentity();
++  j.rightCols<1>().setZero();
++
++  return true;
++}
+diff --git a/vins/src/gpl/EigenQuaternionParameterization.cc b/vins/src/gpl/EigenQuaternionParameterization.cc
+index 0b6ac0a..a500a01 100755
+--- a/vins/src/gpl/EigenQuaternionParameterization.cc
++++ b/vins/src/gpl/EigenQuaternionParameterization.cc
+@@ -24,8 +24,8 @@ bool EigenQuaternionParameterization::Plus(const double* x, const double* delta,
+   return true;
+ }
+ 
+-bool EigenQuaternionParameterization::ComputeJacobian(const double* x,
+-                                                      double* jacobian) const {
++bool EigenQuaternionParameterization::PlusJacobian(const double* x,
++                                                   double* jacobian) const {
+   jacobian[0] = x[3];
+   jacobian[1] = x[2];
+   jacobian[2] = -x[1];  // NOLINT
+@@ -41,4 +41,43 @@ bool EigenQuaternionParameterization::ComputeJacobian(const double* x,
+   return true;
+ }
+ 
++bool EigenQuaternionParameterization::Minus(const double* y, const double* x,
++                                            double* y_minus_x) const {
++  double x_inv[4] = {-x[0], -x[1], -x[2], x[3]};
++  double q_delta[4];
++  EigenQuaternionProduct(y, x_inv, q_delta);
++  const double v_norm = sqrt(q_delta[0] * q_delta[0] +
++                             q_delta[1] * q_delta[1] +
++                             q_delta[2] * q_delta[2]);
++  if (v_norm > 0.0) {
++    const double theta = atan2(v_norm, q_delta[3]);
++    const double scale = theta / v_norm;
++    y_minus_x[0] = scale * q_delta[0];
++    y_minus_x[1] = scale * q_delta[1];
++    y_minus_x[2] = scale * q_delta[2];
++  } else {
++    y_minus_x[0] = 0.0;
++    y_minus_x[1] = 0.0;
++    y_minus_x[2] = 0.0;
++  }
++  return true;
++}
++
++bool EigenQuaternionParameterization::MinusJacobian(const double* x,
++                                                    double* jacobian) const {
++  jacobian[0] = x[3];
++  jacobian[1] = -x[2];
++  jacobian[2] = x[1];
++  jacobian[3] = -x[0];
++  jacobian[4] = x[2];
++  jacobian[5] = x[3];
++  jacobian[6] = -x[0];
++  jacobian[7] = -x[1];
++  jacobian[8] = -x[1];
++  jacobian[9] = x[0];
++  jacobian[10] = x[3];
++  jacobian[11] = -x[2];
++  return true;
++}
++
+ }  // namespace camodocal
+diff --git a/vins/src/initial/initial_sfm.cpp b/vins/src/initial/initial_sfm.cpp
+index 97c717f..5e9169b 100755
+--- a/vins/src/initial/initial_sfm.cpp
++++ b/vins/src/initial/initial_sfm.cpp
+@@ -208,8 +208,8 @@ bool GlobalSFM::construct(int frame_num, std::vector<Quaterniond> &q,
+ 
+   // full BA
+   ceres::Problem problem;
+-  ceres::LocalParameterization *local_parameterization =
+-      new ceres::QuaternionParameterization();
++  ceres::Manifold *local_parameterization =
++      new ceres::QuaternionManifold();
+   // cout << " begin full BA " << endl;
+   for (int i = 0; i < frame_num; i++) {
+     // double array for ceres
